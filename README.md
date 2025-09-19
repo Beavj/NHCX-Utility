@@ -29,9 +29,33 @@ This repository provides a ready-to-use Java Spring Boot utility to help integra
 
 ```json
 {
-    "resourceType": "CoverageEligibilityRequest",  
-    "sender": "1000003548@hcx",  
-    "receiver": "1000003538@hcx"  
+    "resourceType": "CoverageEligibilityRequest",
+    "sender": "1000003548@hcx",
+    "receiver": "1000003538@hcx",
+    "payload": "<Optional custom payload as JSON string>",
+    "apiCallId": "<Optional API call ID>",
+    "workflowId": "<Optional workflow ID>",
+    "requestId": "<Optional request ID>",
+    "correlationId": "<Optional correlation ID>",
+    "status": "<Optional status>"
+}
+```
+
+**Response:**
+
+```json
+{
+    "encryptedPayload": "<JWE Token>",
+    "correlationID": "<Correlation ID>",
+    "headers": {
+        "x-hcx-sender_code": "<Sender Code>",
+        "x-hcx-recipient_code": "<Recipient Code>",
+        "x-hcx-timestamp": "<ISO-8601 Timestamp>",
+        "x-hcx-correlation_id": "<Correlation ID>"
+    },
+    "timestamp": "<ISO-8601 Timestamp>",
+    "senderCode": "<Sender Code>",
+    "recipientCode": "<Recipient Code>"
 }
 ```
 
@@ -43,7 +67,19 @@ This repository provides a ready-to-use Java Spring Boot utility to help integra
 
 ```json
 {
-    "encryptedText": "<Encrypted String>"
+    "encryptedText": "<JWE Token>"
+}
+```
+
+**Response:**
+
+```json
+{
+    "body": "<Decrypted payload as JSON string>",
+    "header": {
+        "x-hcx-recipient_code": "<Recipient Code>",
+        "x-hcx-correlation_id": "<Correlation ID>"
+    }
 }
 ```
 
