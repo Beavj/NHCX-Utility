@@ -165,7 +165,11 @@ public class ProcessRequest {
             PublicKey publicKey = session.fetchCertificates(recipient_code);
             encryptedObject = keyProcessor.encryptRequest(publicKey, payload, headers);
             System.out.println("Encrypted Payload: " + encryptedObject);
-            System.out.println("Correlation ID: " + correlationId);
+            System.out.println("Correlation ID: " + workflowId);
+
+            System.out.println("Encrypted Payload: " + sender_code);
+            System.out.println("Correlation ID: " + recipient_code);
+
 
             encryptResponse.setCorrelationID(correlationId);
             encryptResponse.setEncryptedPayload(encryptedObject);

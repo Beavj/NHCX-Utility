@@ -8,6 +8,7 @@ import java.util.Base64;
 import java.util.HashMap;
 import java.util.Map;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -15,6 +16,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+@Slf4j
 @Component
 
 public class Session {
@@ -50,6 +52,7 @@ public class Session {
                     .bodyToMono(String.class)
                     .block();
             String fetchRequestBody = "{\"participantid\": \"" + participantId + "\"}";
+            log.info("Calling for cert");
             responseString = webClient.post()
                     .uri(url)
                     .header("Accept", "application/json")
